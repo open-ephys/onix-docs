@@ -5,8 +5,8 @@ Coaxial Data Serialization & Power
 The major advantage of ONI-compliant headstages is that they contain onboard
 logic for controlling and streaming from arbitrary configurations of head-borne
 devices using a unified, bidirectional data stream. In this way, data can be
-sent to the :ref:`pcie_controller` using modern serializer/deserializer
-(SERDES) chips that vastly reduce the amount of wiring required for
+sent to the :ref:`pcie_controller` using modern :ref:`serializer/deserializer
+(SERDES) <serdes>` chips that vastly reduce the amount of wiring required for
 communication between the headstage and the controller.
 
 ONIX headstages use a coaxial serializer for communication. This chip
@@ -42,9 +42,54 @@ performs three major functions
 3. **Register Programming** Provides a standard interface for bi-directional
    configuration and control of the devices on the headstage.
 
+.. _serdes:
+
+What is a SERDES?
+=======================
+A SERDES (serializer/deserializer) is a pair of chips that work together to
+move data over a small number of wires. The serializer, located on the
+headstage, takes data arriving on many parallel wires and converts it into a
+single high-speed stream of bits. The deserializer, located on the controller,
+receives that stream and converts it back into parallel data. This allows
+parallel signals that would otherwise require multiple conductors to be
+transmitted on two wires instead, enabling the use of thin coaxial tethers
+between the headstage and the ONIX system.
+
+On ONIX hardware, each headstage port has its own SERDES pair. The specific
+chips used are described in :ref:`ds90ub9x_protocols`.
+
+.. _serdes_lock:
+
+SERDES Lock
+-----------------------
+The serializer does not send a separate clock signal alongside its data.
+Instead, the clock is embedded in the data stream itself, and the deserializer
+must recover it by synchronizing its own internal clock circuit to the
+incoming signal. When the deserializer has done this successfully, the link is
+said to be **locked**, allowing data to flow between the headstage and the
+controller.
+
+The deserializer reports the lock state using a dedicated LOCK pin, which ONIX
+controllers monitor and report to software (see the **SL** bit in the
+:ref:`onidatasheet_fmc_link_control` datasheet). Being locked does not
+guarantee that every bit is received without error. Transmission errors on a
+locked link are reported separately by the deserializer's parity check (the
+**PP** bit in the same datasheet).
+
+Common reasons a link can't establish a lock include:
+
+- No headstage is connected to the port.
+- The headstage is not receiving enough power because the port voltage is too
+  low for the tether being used (see :ref:`tether_voltage`).
+- The tether or its connectors are damaged, or the tether is too long or lossy
+  for the signal to be recovered (see :ref:`tethers`).
+
+A brief loss of lock while a headstage is being connected or disconnected is
+normal. Data sent while lock was lost is not received by the deserializer.
+
 Power
 =======================
-As mentioned in the previous section, power is DC-coupled into the coaxial link
+As mentioned previously, power is DC-coupled into the coaxial link
 at the controller and recovered at the headstage via a second, inductive DC path.
 This "T-network" provides a low impedance path for the DC portion of the signal
 (power) and rejects the RF components so that they are preserved for
@@ -72,6 +117,8 @@ wire can accumulate, resulting in a significant voltage drop across the cable.
     results in a voltage drop across the length of the tether. This may have to be
     compensated for by tuning the controller input voltage to account for the drop. ONIX
     controllers have this ability (e.g. see :ref:`pcie_controller`).
+
+.. _ds90ub9x_protocols:
 
 DS90UB933/4 Communication Protocols
 ========================================================

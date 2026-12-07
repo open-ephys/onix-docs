@@ -173,8 +173,9 @@ PP
     A frame is produced whenever this bit changes state.
 
 SL
-    SERDES lock. This bit reflects the state of the LOCK pin on the DS90UB9x4
-    deserializer, which monitors the lock status of FPD-Link III channel.
+    :ref:`SERDES lock <serdes_lock>`. This bit reflects the state of the LOCK
+    pin on the DS90UB9x4 deserializer, which monitors the lock status of
+    FPD-Link III channel.
 
     - 0b0: PLL is unlocked link is down.
     - 0b1: PLL is locked, link is active.
