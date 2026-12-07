@@ -109,7 +109,7 @@ receivers for 3D position tracking.
     basestations deprecated and cannot guarantee future functionality.
 
 Assuming you are using `V2
-basestations <https://store.steampowered.com/app/1059570/Valve_Index_Base_Station/>`_,
+basestations <https://store.steampowered.com/hardware/valveindex>`_,
 to set up tracking,
 
 #. Mount each of the basestations so that they have a clear line of sight to as

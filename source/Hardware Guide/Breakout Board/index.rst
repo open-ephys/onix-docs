@@ -42,7 +42,7 @@ The Breakout Board provides access to the following IO:
 - BNC, ribbon, or direct wire access to 12 analog inputs or outputs. These have a ±10V range and are sampled at 100 kHz.
 - Ribbon cable or direct, wire-access to 8 digital outputs and 8 digital
   inputs. These are 5V compliant and are sampled at 5 MHz.
-- `HARP <https://harp-tech.org/articles/about.html>`__ synchronization clock input bus
+- `HARP <https://harp-tech.org/index.html>`__ synchronization clock input bus
 
 Additionally, it has the following features:
 
