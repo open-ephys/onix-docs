@@ -82,7 +82,7 @@ Required Tools and Materials
 
 Cable Components
     - Coaxial cable segment (these instructions uses Axon Cable PCX40K10AK)
-    - Hirose `X.FL-PR-SMT1-2(80) <https://www.hirose.com/product/p/CL0331-0713-7-80>`__ X.FL coaxial socket
+    - Hirose `X.FL-PR-SMT1-2(80) <https://www.hirose.com/en/product/p/CL0331-0713-7-80>`__ X.FL coaxial socket
     - 2 mm segment of 1.5 mm OD, 0.5 mm ID silicone tubing for strain relief. The
       easiest and cheapest way to get this is by striping the silicon jacket
       from a 24 AWG flexible hookup wire.
