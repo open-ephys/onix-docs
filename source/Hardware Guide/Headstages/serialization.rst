@@ -62,12 +62,14 @@ chips used are described in :ref:`ds90ub9x_protocols`.
 
 SERDES Lock
 -----------------------
-The serializer does not send a separate clock signal alongside its data.
-Instead, the clock is embedded in the data stream itself, and the deserializer
-must recover it by synchronizing its own internal clock circuit to the
-incoming signal. When the deserializer has done this successfully, the link is
-said to be **locked**, allowing data to flow between the headstage and the
-controller.
+As the deserializer reads the incoming stream one bit at a time, it needs to
+know when to read each bit. This timing comes from a clock: a steady signal that
+oscillates at a fixed rate, with each oscillation marking when to read the next
+bit. Because there is no dedicated wire for transmitting a clock signal from the
+serializer to the deserializer, the deserializer must recover the clock by
+synchronizing its own internal clock circuit to the incoming signal. When it has
+done this successfully, the link is said to be **locked**, allowing data to flow
+between the headstage and the controller.
 
 The deserializer reports the lock state using a dedicated LOCK pin, which ONIX
 controllers monitor and report to software (see the **SL** bit in the
